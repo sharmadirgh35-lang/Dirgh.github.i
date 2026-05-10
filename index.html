@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 2nd Anniversary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#ffdde1;
+      --bg2:#fce38a;
+      --card:rgba(255,255,255,.18);
+      --border:rgba(255,255,255,.35);
+      --text:#fff;
+      --accent:#ff4d8d;
+      --accent2:#7c4dff;
+      --shadow:0 20px 60px rgba(0,0,0,.18);
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:Poppins,sans-serif;color:var(--text);overflow-x:hidden}
+    body{
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      min-height:100vh;
+    }
+
+    .sparkles, .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+
+    .heart, .sparkle{
+      position:absolute;
+      opacity:.8;
+      animation: floatUp linear infinite;
+    }
+
+    .heart{
+      color:rgba(255,255,255,.85);
+      font-size:18px;
+      text-shadow:0 0 10px rgba(255,255,255,.35);
+    }
+
+    .sparkle{
+      width:6px;height:6px;border-radius:50%;
+      background:rgba(255,255,255,.9);
+      box-shadow:0 0 10px rgba(255,255,255,.8);
+    }
+
+    @keyframes floatUp{
+      from{transform:translateY(110vh) scale(.8); opacity:0}
+      10%{opacity:.9}
+      to{transform:translateY(-20vh) scale(1.2); opacity:0}
+    }
+
+    .container{
+      position:relative;
+      z-index:1;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .card{
+      width:min(980px,100%);
+      background:var(--card);
+      border:1px solid var(--border);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+    }
+
+    .left{
+      padding:44px;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.25);
+      font-size:.88rem;
+      letter-spacing:.3px;
+      margin-bottom:18px;
+    }
+
+    h1{
+      font-family:"Dancing Script", cursive;
+      font-size:clamp(3rem,7vw,5.8rem);
+      line-height:.95;
+      margin:0 0 12px;
+    }
+
+    .subtitle{
+      font-size:1.05rem;
+      line-height:1.8;
+      max-width:58ch;
+      opacity:.95;
+      margin-bottom:24px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin:26px 0;
+    }
+
+    button, .btn{
+      border:none;
+      cursor:pointer;
+      padding:14px 20px;
+      border-radius:16px;
+      font-weight:600;
+      font-size:.98rem;
+      transition:.25s ease;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent),#ff7ab6);
+      color:#fff;
+      box-shadow:0 12px 25px rgba(255,77,141,.35);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.16);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.28);
+    }
+
+    button:hover, .btn:hover{
+      transform:translateY(-2px) scale(1.01);
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:28px;
+    }
+
+    .stat{
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.2);
+      border-radius:18px;
+      padding:16px;
+      text-align:center;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:1.4rem;
+      margin-bottom:6px;
+    }
+
+    .right{
+      position:relative;
+      min-height:520px;
+      background:linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      border-left:1px solid rgba(255,255,255,.16);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .frame{
+      width:min(360px,100%);
+      aspect-ratio: 4/5;
+      border-radius:28px;
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.25);
+      box-shadow:0 20px 50px rgba(0,0,0,.16);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .photo{
+      width:100%;
+      height:70%;
+      background:
+        linear-gradient(rgba(0,0,0,.05), rgba(0,0,0,.25)),
+        url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80') center/cover;
+    }
+
+    .frame-content{
+      padding:18px;
+      text-align:center;
+    }
+
+    .frame-content h2{
+      margin:4px 0 8px;
+      font-size:1.3rem;
+    }
+
+    .frame-content p{
+      margin:0;
+      opacity:.92;
+      line-height:1.7;
+      font-size:.95rem;
+    }
+
+    .hidden-message{
+      margin-top:16px;
+      padding:14px 16px;
+      border-radius:16px;
+      background:rgba(255,255,255,.14);
+      display:none;
+      animation:fadeIn .4s ease forwards;
+    }
+
+    .hidden-message.show{display:block}
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(8px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .music-note{
+      position:absolute;
+      top:18px;
+      right:18px;
+      font-size:1.4rem;
+      opacity:.9;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.2);
+      border-radius:999px;
+      padding:10px 12px;
+    }
+
+    @media (max-width: 860px){
+      .card{grid-template-columns:1fr}
+      .right{min-height:420px;border-left:none;border-top:1px solid rgba(255,255,255,.16)}
+      .left{padding:28px}
+      .stats{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" id="sparkles"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+    <div class="card">
+      <section class="left">
+        <div class="badge">Happy 2nd Anniversary ❤️</div>
+        <h1>Forever, Still Us</h1>
+        <p class="subtitle">
+          Two years of memories, laughter, endless conversations, and a love that keeps growing stronger.
+          This little website is a special message just for you.
+        </p>
+
+        <div class="buttons">
+          <button class="btn btn-primary" onclick="toggleMessage()">Open My Love Note</button>
+          <a class="btn btn-secondary" href="#timeline" onclick="scrollToSection()">See Our Story</a>
+        </div>
+
+        <div class="hidden-message" id="loveNote">
+          <strong>My favorite person,</strong><br><br>
+          Every day with you feels like a beautiful chapter.
+          Thank you for making life warmer, brighter, and sweeter.
+          Happy 2nd anniversary — I love you more than words can say.
+        </div>
+
+        <div class="stats" id="timeline">
+          <div class="stat">
+            <strong>2</strong>
+            Years Together
+          </div>
+          <div class="stat">
+            <strong>∞</strong>
+            Memories
+          </div>
+          <div class="stat">
+            <strong>❤️</strong>
+            Endless Love
+          </div>
+        </div>
+      </section>
+
+      <section class="right">
+        <div class="music-note">♪</div>
+        <div class="frame">
+          <div class="photo"></div>
+          <div class="frame-content">
+            <h2>Our Beautiful Moment</h2>
+            <p>
+              Replace the photo with your favorite couple picture and change the text to make it truly yours.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function toggleMessage(){
+      document.getElementById("loveNote").classList.toggle("show");
+    }
+
+    function scrollToSection(){
+      document.getElementById("timeline").scrollIntoView({behavior:"smooth"});
+    }
+
+    const hearts = document.getElementById("hearts");
+    const sparkles = document.getElementById("sparkles");
+
+    function makeFloating(el, count, cls, chars=null){
+      for(let i=0;i<count;i++){
+        const item = document.createElement("div");
+        item.className = cls;
+        if(chars){
+          item.textContent = chars[Math.floor(Math.random()*chars.length)];
+        }
+        item.style.left = Math.random()*100 + "vw";
+        item.style.animationDuration = (8 + Math.random()*10) + "s";
+        item.style.animationDelay = (-Math.random()*15) + "s";
+        item.style.fontSize = (14 + Math.random()*18) + "px";
+        item.style.opacity = (0.35 + Math.random()*0.55).toFixed(2);
+        if(cls === "sparkle"){
+          item.style.width = item.style.height = (4 + Math.random()*5) + "px";
+        }
+        el.appendChild(item);
+      }
+    }
+
+    makeFloating(hearts, 24, "heart", ["❤","♥","♡"]);
+    makeFloating(sparkles, 34, "sparkle");
+  </script>
+</body>
+</html>
